@@ -110,79 +110,66 @@ h6 {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(135deg, rgba(212, 112, 74, 0.4) 0%, rgba(200, 90, 84, 0.4) 100%);
+    background: linear-gradient(to bottom,
+            transparent 0%,
+            transparent 60%,
+            rgba(212, 112, 74, 0.3) 80%,
+            rgba(200, 90, 84, 0.4) 100%);
+    pointer-events: none;
 }
+
+
 
 .hero-content {
     position: relative;
     z-index: 2;
     color: var(--white);
     animation: fadeInUp 1s ease-out;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+    padding: var(--spacing-lg) var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 .hotel-name {
-    font-size: 4rem;
-    font-weight: 800;
-    margin-bottom: var(--spacing-md);
-    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.3);
-    letter-spacing: 2px;
-    line-height: 1.1;
-    background: linear-gradient(to bottom, #FFFFFF 0%, #F5F5F5 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+    font-size: 3.5rem;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+    text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.8);
+    letter-spacing: 1px;
+    color: #FFFFFF;
 }
 
 .tagline {
-    font-size: 1.6rem;
-    font-weight: 400;
+    font-size: 1.5rem;
+    font-weight: 300;
     margin-bottom: var(--spacing-lg);
     font-family: 'Poppins', sans-serif;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
-    letter-spacing: 0.5px;
-    color: rgba(255, 255, 255, 0.98);
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.6);
 }
 
 .cta-button {
-    background: linear-gradient(135deg, #FFD700 0%, #FFC107 100%);
+    background: var(--golden);
     color: var(--brown);
-    font-size: 1.2rem;
-    font-weight: 700;
-    padding: 1.2rem 3rem;
-    border: 3px solid rgba(255, 255, 255, 0.3);
-    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: var(--radius-lg);
     cursor: pointer;
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3), 0 4px 10px rgba(232, 180, 79, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     font-family: 'Poppins', sans-serif;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    position: relative;
-    overflow: hidden;
-}
-
-.cta-button::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-    transition: left 0.5s ease;
-}
-
-.cta-button:hover::before {
-    left: 100%;
 }
 
 .cta-button:hover {
-    background: linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 100%);
-    color: var(--terracotta);
-    transform: translateY(-5px) scale(1.05);
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4), 0 6px 15px rgba(232, 180, 79, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-    border-color: rgba(255, 255, 255, 0.6);
+    background: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
 /* ===== ABOUT SECTION ===== */
@@ -374,10 +361,10 @@ h6 {
 }
 
 .contact-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--spacing-lg);
+    display: flex;
+    justify-content: center;
     margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
 }
 
 .contact-info {
@@ -385,6 +372,8 @@ h6 {
     flex-direction: column;
     justify-content: center;
     gap: var(--spacing-md);
+    max-width: 600px;
+    width: 100%;
 }
 
 .phone-display {
@@ -463,6 +452,43 @@ h6 {
     box-shadow: 0 6px 16px var(--shadow-strong);
 }
 
+/* Locations Section */
+.locations-title {
+    font-size: 2rem;
+    text-align: center;
+    color: var(--brown);
+    margin-bottom: var(--spacing-lg);
+    font-weight: 600;
+}
+
+.locations-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-md);
+}
+
+.location-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    box-shadow: 0 4px 12px var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.location-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px var(--shadow-strong);
+}
+
+.location-name {
+    font-size: 1.3rem;
+    color: var(--terracotta);
+    margin-bottom: var(--spacing-sm);
+    text-align: center;
+    font-weight: 600;
+}
+
 .map-container {
     display: flex;
     flex-direction: column;
@@ -515,13 +541,17 @@ h6 {
 
 /* ===== RESPONSIVE DESIGN ===== */
 @media (max-width: 768px) {
+    .hero-content {
+        padding: var(--spacing-md) var(--spacing-md);
+        border-radius: var(--radius-lg);
+    }
+
     .hotel-name {
-        font-size: 2.8rem;
-        letter-spacing: 1.5px;
+        font-size: 2.5rem;
     }
 
     .tagline {
-        font-size: 1.3rem;
+        font-size: 1.2rem;
     }
 
     .section-title {
@@ -529,7 +559,7 @@ h6 {
     }
 
     .contact-content {
-        grid-template-columns: 1fr;
+        margin-bottom: var(--spacing-md);
     }
 
     .contact-buttons {
@@ -538,6 +568,10 @@ h6 {
 
     .contact-btn {
         width: 100%;
+    }
+
+    .locations-grid {
+        grid-template-columns: 1fr;
     }
 
     .menu-grid {
@@ -550,19 +584,22 @@ h6 {
 }
 
 @media (max-width: 480px) {
+    .hero-content {
+        padding: var(--spacing-sm) var(--spacing-md);
+        border-radius: var(--radius-md);
+    }
+
     .hotel-name {
-        font-size: 2.2rem;
-        letter-spacing: 1px;
+        font-size: 2rem;
     }
 
     .tagline {
-        font-size: 1.1rem;
+        font-size: 1rem;
     }
 
     .cta-button {
         font-size: 1rem;
-        padding: 1rem 2.5rem;
-        letter-spacing: 0.5px;
+        padding: 0.875rem 2rem;
     }
 
     .phone-number {
